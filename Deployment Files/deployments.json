@@ -1,0 +1,1011 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {},
+        "name": "store-front",
+        "namespace": "default"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "store-front"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-12-12T05:20:25Z"
+            },
+            "labels": {
+              "app": "store-front"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "VUE_APP_ORDER_SERVICE_URL",
+                    "value": "http://order-service:3000/"
+                  },
+                  {
+                    "name": "VUE_APP_PRODUCT_SERVICE_URL",
+                    "value": "http://product-service:3002/"
+                  }
+                ],
+                "image": "justinjunior/store-front:bestbuy-final",
+                "imagePullPolicy": "Always",
+                "livenessProbe": {
+                  "failureThreshold": 5,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8080,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 3,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "store-front",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "store-front",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8080,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 3,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "1m",
+                    "memory": "200Mi"
+                  }
+                },
+                "startupProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8080,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 5,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/os": "linux"
+            },
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {},
+        "name": "store-admin",
+        "namespace": "default"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "store-admin"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-12-12T05:20:34Z"
+            },
+            "labels": {
+              "app": "store-admin"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "VUE_APP_PRODUCT_SERVICE_URL",
+                    "value": "http://product-service:3002/"
+                  },
+                  {
+                    "name": "VUE_APP_MAKELINE_SERVICE_URL",
+                    "value": "http://makeline-service:3001/"
+                  }
+                ],
+                "image": "justinjunior/store-admin:bestbuy-final",
+                "imagePullPolicy": "Always",
+                "livenessProbe": {
+                  "failureThreshold": 5,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8081,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 3,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "store-admin",
+                "ports": [
+                  {
+                    "containerPort": 8081,
+                    "name": "store-admin",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8081,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "1m",
+                    "memory": "200Mi"
+                  }
+                },
+                "startupProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8081,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 5,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/os": "linux"
+            },
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {},
+        "name": "product-service",
+        "namespace": "default"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "product-service"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-12-12T05:22:59Z"
+            },
+            "labels": {
+              "app": "product-service"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "AI_SERVICE_URL",
+                    "value": "http://ai-service:5001/"
+                  }
+                ],
+                "image": "justinjunior/product-service:bestbuy-final",
+                "imagePullPolicy": "Always",
+                "livenessProbe": {
+                  "failureThreshold": 5,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3002,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 3,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "product-service",
+                "ports": [
+                  {
+                    "containerPort": 3002,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3002,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "200m",
+                    "memory": "128Mi"
+                  },
+                  "requests": {
+                    "cpu": "1m",
+                    "memory": "1Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/os": "linux"
+            },
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {},
+        "name": "order-service",
+        "namespace": "default"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "order-service"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-12-12T05:20:17Z"
+            },
+            "labels": {
+              "app": "order-service",
+              "azure.workload.identity/use": "true"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "ORDER_QUEUE_HOSTNAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_QUEUE_HOSTNAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_QUEUE_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_QUEUE_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "FASTIFY_ADDRESS",
+                    "value": "0.0.0.0"
+                  },
+                  {
+                    "name": "ORDER_DB_API",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_API",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "AZURE_COSMOS_RESOURCEENDPOINT",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "AZURE_COSMOS_RESOURCEENDPOINT",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_CONTAINER_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_CONTAINER_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_PARTITION_KEY",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_PARTITION_KEY",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_PARTITION_VALUE",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_PARTITION_VALUE",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "USE_WORKLOAD_IDENTITY_AUTH",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "USE_WORKLOAD_IDENTITY_AUTH",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  }
+                ],
+                "image": "justinjunior/order-service:bestbuy-final",
+                "imagePullPolicy": "Always",
+                "livenessProbe": {
+                  "failureThreshold": 5,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3000,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 3,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "order-service",
+                "ports": [
+                  {
+                    "containerPort": 3000,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3000,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "1m",
+                    "memory": "50Mi"
+                  }
+                },
+                "startupProbe": {
+                  "failureThreshold": 5,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3000,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 20,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "initContainers": [
+              {
+                "command": [
+                  "sh",
+                  "-c",
+                  "until nc -zv rabbitmq 5672; do echo waiting for rabbitmq; sleep 2; done;"
+                ],
+                "env": [
+                  {
+                    "name": "ORDER_DB_API",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_API",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_QUEUE_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_QUEUE_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "AZURE_COSMOS_RESOURCEENDPOINT",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "AZURE_COSMOS_RESOURCEENDPOINT",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_CONTAINER_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_CONTAINER_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_PARTITION_KEY",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_PARTITION_KEY",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_PARTITION_VALUE",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_PARTITION_VALUE",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_QUEUE_HOSTNAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_QUEUE_HOSTNAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "USE_WORKLOAD_IDENTITY_AUTH",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "USE_WORKLOAD_IDENTITY_AUTH",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  }
+                ],
+                "image": "busybox",
+                "imagePullPolicy": "Always",
+                "name": "wait-for-rabbitmq",
+                "resources": {
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "1m",
+                    "memory": "50Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "nodeSelector": {
+              "kubernetes.io/os": "linux"
+            },
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "serviceAccount": "bestbuy-sa",
+            "serviceAccountName": "bestbuy-sa",
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {},
+        "name": "makeline-service",
+        "namespace": "default"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "makeline-service"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-12-12T05:20:47Z"
+            },
+            "labels": {
+              "app": "makeline-service",
+              "azure.workload.identity/use": "true"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "ORDER_QUEUE_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_QUEUE_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "AZURE_COSMOS_RESOURCEENDPOINT",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "AZURE_COSMOS_RESOURCEENDPOINT",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_PARTITION_VALUE",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_PARTITION_VALUE",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_QUEUE_HOSTNAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_QUEUE_HOSTNAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_API",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_API",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_CONTAINER_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_CONTAINER_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "ORDER_DB_PARTITION_KEY",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "ORDER_DB_PARTITION_KEY",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "USE_WORKLOAD_IDENTITY_AUTH",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "USE_WORKLOAD_IDENTITY_AUTH",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "EVENT_HUB_NAME",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "EVENT_HUB_NAME",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  },
+                  {
+                    "name": "EVENT_HUB_NAMESPACE",
+                    "valueFrom": {
+                      "configMapKeyRef": {
+                        "key": "EVENT_HUB_NAMESPACE",
+                        "name": "bestbuy-config"
+                      }
+                    }
+                  }
+                ],
+                "image": "justinjunior/makeline-service:bestbuy-final",
+                "imagePullPolicy": "Always",
+                "livenessProbe": {
+                  "failureThreshold": 5,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3001,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 3,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "makeline-service",
+                "ports": [
+                  {
+                    "containerPort": 3001,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3001,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "200m",
+                    "memory": "128Mi"
+                  },
+                  "requests": {
+                    "cpu": "20m",
+                    "memory": "32Mi"
+                  }
+                },
+                "startupProbe": {
+                  "failureThreshold": 10,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 3001,
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/os": "linux"
+            },
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "serviceAccount": "bestbuy-sa",
+            "serviceAccountName": "bestbuy-sa",
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {},
+        "name": "ai-service",
+        "namespace": "default"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "ai-service"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-12-12T05:20:29Z"
+            },
+            "labels": {
+              "app": "ai-service"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "USE_AZURE_OPENAI",
+                    "value": "False"
+                  },
+                  {
+                    "name": "OPENAI_GPT_MODEL_NAME",
+                    "value": "gpt-4o-mini"
+                  },
+                  {
+                    "name": "OPENAI_IMAGE_MODEL",
+                    "value": "gpt-image-2.6-flare"
+                  },
+                  {
+                    "name": "AZURE_OPENAI_GPT_DEPLOYMENT_NAME"
+                  },
+                  {
+                    "name": "AZURE_OPENAI_GPT_ENDPOINT"
+                  },
+                  {
+                    "name": "AZURE_OPENAI_DALLE_ENDPOINT"
+                  },
+                  {
+                    "name": "AZURE_OPENAI_DALLE_DEPLOYMENT_NAME"
+                  },
+                  {
+                    "name": "OPENAI_GPT_API_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "OPENAI_GPT_API_KEY",
+                        "name": "openai-gpt-api-secret"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OPENAI_DALLE_API_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "OPENAI_DALLE_API_KEY",
+                        "name": "openai-dalle-api-secret"
+                      }
+                    }
+                  }
+                ],
+                "image": "justinjunior/ai-service:bestbuy-final",
+                "imagePullPolicy": "Always",
+                "livenessProbe": {
+                  "failureThreshold": 10,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 5001,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "ai-service",
+                "ports": [
+                  {
+                    "containerPort": 5001,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 10,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 5001,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 3,
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                },
+                "startupProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 5001,
+                    "scheme": "HTTP"
+                  },
+                  "initialDelaySeconds": 60,
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "nodeSelector": {
+              "kubernetes.io/os": "linux"
+            },
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}
