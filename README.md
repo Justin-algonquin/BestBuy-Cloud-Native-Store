@@ -328,4 +328,4 @@ updated container image to AKS.
 
 ## 15. Video Demonstration
 
-YouTube demonstration link pending.
+[Watch the Best Buy Cloud-Native Store demonstration on YouTube](https://youtu.be/d6pOTNCYuDI)
